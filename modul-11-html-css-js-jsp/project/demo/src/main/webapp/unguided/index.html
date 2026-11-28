@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hasil Eksperimen Model</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1 id="judul-utama">Hasil Eksperimen Model Klasifikasi</h1>
+  <h2>Perbandingan Model Klasifikasi</h2>
+
+  <table class="tabel-model">
+    <thead>
+      <tr>
+        <th rowspan="2">Model</th>
+        <th colspan="3">Metrik Evaluasi (%)</th>
+      </tr>
+      <tr>
+        <th>Akurasi (%)</th>
+        <th>Presisi (%)</th>
+        <th>Recall (%)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Logistic Regression</td>
+        <td>82</td>
+        <td>80</td>
+        <td>78</td>
+      </tr>
+      <tr>
+        <td>Decision Tree</td>
+        <td>85</td>
+        <td>83</td>
+        <td>84</td>
+      </tr>
+      <tr id="baris-terbaik">
+        <td>Random Forest</td>
+        <td>91</td>
+        <td>90</td>
+        <td>89</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Kesimpulan Singkat</h3>
+  <ul>
+    <li>
+      Model <span class="kata-terbaik">terbaik</span> pada eksperimen ini adalah
+      Random Forest dengan akurasi tertinggi (91%).
+    </li>
+    <li>
+      Model dengan nilai recall terendah adalah Logistic Regression (78%).
+    </li>
+  </ul>
+
+  <p>
+    Dokumentasi resmi:
+    <a href="https://scikit-learn.org" target="_blank" rel="noopener noreferrer">
+      scikit-learn
+    </a>
+  </p>
+
+  <section class="kotak-form">
+    <h2>Cari Model</h2>
+    <form action="#" method="POST">
+      <div class="baris-form">
+        <label for="namaModel">Nama Model:</label>
+        <input
+          type="text"
+          id="namaModel"
+          name="namaModel"
+          placeholder="Contoh: Random Forest"
+        />
+      </div>
+
+      <fieldset class="baris-form">
+        <legend>Pilih Metrik:</legend>
+        <input type="radio" id="metrikAkurasi" name="metrik" value="Akurasi" />
+        <label for="metrikAkurasi">Akurasi</label>
+
+        <input type="radio" id="metrikPresisi" name="metrik" value="Presisi" />
+        <label for="metrikPresisi">Presisi</label>
+
+        <input type="radio" id="metrikRecall" name="metrik" value="Recall" />
+        <label for="metrikRecall">Recall</label>
+      </fieldset>
+
+      <div class="baris-form">
+        <label for="jenisData">Jenis Data:</label>
+        <select id="jenisData" name="jenisData">
+          <option value="Training">Training</option>
+          <option value="Validasi">Validasi</option>
+          <option value="Testing" selected>Testing</option>
+        </select>
+      </div>
+
+      <div class="aksi-form">
+        <button type="reset">Reset</button>
+        <button type="submit">Kirim</button>
+      </div>
+    </form>
+  </section>
+
+  <script>
+    var akurasiModel = [82, 85, 91];
+
+    function hitungRataRata(nilaiArray) {
+      var total = 0;
+      for (var i = 0; i < nilaiArray.length; i++) {
+        total += nilaiArray[i];
+      }
+      return total / nilaiArray.length;
+    }
+
+    var rataRataAkurasi = hitungRataRata(akurasiModel);
+    console.log("Rata-rata akurasi: " + rataRataAkurasi.toFixed(2) + "%");
+
+    var modelTerbaik = {
+      nama: "Random Forest",
+      akurasi: 91
+    };
+    console.log("Model terbaik: " + modelTerbaik.nama);
+  </script>
+</body>
+</html>

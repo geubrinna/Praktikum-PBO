@@ -1,0 +1,64 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 24px;
+  color: #1f2937;
+}
+
+#judul-utama {
+  text-align: center;
+}
+
+.tabel-model {
+  width: 100%;
+  max-width: 720px;
+  border-collapse: collapse;
+  margin-top: 12px;
+  margin-bottom: 20px;
+}
+
+.tabel-model th {
+  background-color: #1d4ed8;
+  color: #ffffff;
+  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  text-align: center;
+}
+
+.tabel-model td {
+  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  text-align: center;
+}
+
+.tabel-model td:first-child {
+  text-align: left;
+}
+
+#baris-terbaik {
+  background-color: #dcfce7;
+  font-weight: bold;
+}
+
+.kata-terbaik {
+  background-color: #fef08a;
+  font-style: italic;
+}
+
+.kotak-form {
+  background-color: #f3f4f6;
+  padding: 20px;
+  margin-top: 24px;
+  max-width: 520px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+}
+
+.baris-form {
+  margin-bottom: 14px;
+}
+
+.aksi-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
